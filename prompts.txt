@@ -1,0 +1,52 @@
+BUZZKILL - INITIAL PROMPT
+
+Built in one Claude Code session (model: Claude Fable 5.2) on 29 December 2026.
+This is the initial prompt, word for word.
+Play:  https://d27lzs2zh67e6k.cloudfront.net
+Code:  https://github.com/petergzli/buzzkill
+
+------------------------------------------------------------------------
+INITIAL PROMPT
+------------------------------------------------------------------------
+Build a complete, playable, polished 3D browser game called "Buzzkill" as a single self-contained index.html file using Three.js (loaded from a CDN), WebGL and the Web Audio API. No external assets: all models, textures, animation and sound must be generated procedurally in code. It must run at 60 fps on a mid-range laptop.
+
+CONCEPT
+You are a housefly in a small apartment. A giant human is trying to kill you, starting with his bare hand and escalating through ten levels to deadlier tools. The fun is scale, near misses and reading his tells.
+
+CAMERA AND CONTROLS
+- Third-person chase camera just behind the fly, wide field of view, so furniture feels enormous and the human towers overhead. Subtle camera shake and slow motion on near misses.
+- Mouse to steer, W/S to speed up and slow down, A/D to strafe, Space to climb, Shift to dive, right-click or Q for a short dodge dash with a cooldown.
+- Touching any wall, ceiling or object lands the fly on it. Pressing any movement key takes off. The fly can crawl slowly while landed.
+- Flight should feel twitchy and light, with quick direction changes and slight drift.
+
+THE APARTMENT
+One connected apartment: living room, kitchen, hallway, bedroom, bathroom. Furnish it densely (sofa, lamps, TV, bookshelf, counters, kettle, bed, picture frames, ceiling fan). Doors can be open or closed. Windows have glass the fly bounces off. Warm, slightly stylized realistic lighting with soft shadows.
+
+THE HUMAN
+A fully animated giant human (procedural rig is fine) who tracks the fly, walks between rooms, winds up and strikes. Every attack has a readable tell: a wind-up pose, a shadow on the target surface and an audio cue. One hit kills; restart the level instantly. A rage meter rises over time: he swings faster but less accurately, and he knocks over and breaks objects, which stay broken for the rest of the game.
+
+LEVELS (each adds one weapon and one rule)
+1. The Hand, living room. Slow slaps. Tutorial prompts for flying and landing.
+2. The Clap, kitchen. Two hands close from both sides, so dodge vertically. Introduces crumbs to eat.
+3. The Envelope, hallway. Faster flick in a narrow space. Each miss sends a gust that pushes the fly.
+4. The Rolled Magazine, living room. Long reach, knocks over lamps and frames as falling hazards. He starts closing doors.
+5. The Dish Towel, kitchen. Whip snap with long range and short wind-up. Kettle steam and a sticky spill are hazards.
+6. The Fly Swatter, bedroom. Very fast, and no gust warning because of its holes.
+7. The Bug Spray, bathroom with the door shut. Lingering clouds shrink the safe airspace. Escape under the door or through the vent.
+8. The Vacuum, whole apartment. Constant suction pulls the fly toward the nozzle. Cling to surfaces and hop between them.
+9. The Electric Racket, night. Lights off, he hunts with a phone flashlight. Lamps and the TV glow pull the fly toward them.
+10. The Finale. He cycles through every weapon with all doors shut, then cracks a window to clear the spray. Reach the window before it closes to win.
+
+Levels 1 to 6 and 8 to 9 are won by eating a set number of crumbs while surviving. Levels 7 and 10 are won by escaping.
+
+PASSIVE HAZARDS
+Flypaper strips, a spider web in one ceiling corner, a spinning ceiling fan, a half-full wine glass.
+
+AUDIO
+Procedural fly buzz that changes pitch with speed, whoosh and impact sounds for each weapon, his footsteps and frustrated grunts, a heartbeat on near misses, and light adaptive music that intensifies with the rage meter.
+
+INTERFACE
+Title screen, level select showing unlocked levels, a short intro card naming each level's weapon, a HUD with crumb count, dash cooldown and rage meter, a death screen with instant retry, and a win screen with total time and deaths. Save progress in localStorage.
+
+QUALITY BAR
+Every level must be completable and tested for fairness: no unavoidable hits, and every attack must have a tell. The fly must never get stuck in geometry. Deliver the full working file with nothing stubbed or left as a placeholder.
